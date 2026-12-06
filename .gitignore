@@ -1,0 +1,8 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.venv/
+*.pt
+# Leading slash: only the top-level folders, not src/perception_eval/data/
+/data/
+/outputs/

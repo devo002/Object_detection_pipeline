@@ -1,0 +1,24 @@
+# COCO128 is training data for this model, so scores on it are optimistic.
+# Relative paths are resolved from the folder containing this file.
+experiment:
+  name: coco128
+  seed: 42
+  output_dir: ../outputs/experiments
+
+dataset:
+  path: ../data/downloads/coco128/coco128
+
+model:
+  name: yolo26n
+  weights: ../../yolo-detect/yolo26n.pt
+  confidence: 0.001   # floor for saved predictions; AP needs it low
+  adapter: ultralytics
+  image_size: 640
+  device: cpu
+
+evaluation:
+  iou_threshold: 0.5
+  confidence_threshold: 0.25   # for precision, recall, F1
+
+logging:
+  level: INFO

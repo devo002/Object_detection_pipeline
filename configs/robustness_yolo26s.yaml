@@ -1,0 +1,43 @@
+# COCO128 is training data for this model, so scores on it are optimistic.
+# Relative paths are resolved from the folder containing this file.
+experiment:
+  name: coco128-robustness-yolo26s
+  seed: 42
+  output_dir: ../outputs/experiments
+
+dataset:
+  path: ../data/downloads/coco128/coco128
+
+model:
+  name: yolo26s
+  weights: ../data/models/yolo26s.pt
+  confidence: 0.001   # floor for saved predictions; AP needs it low
+  adapter: ultralytics
+  image_size: 640
+  device: cpu
+
+evaluation:
+  iou_threshold: 0.5
+  confidence_threshold: 0.25   # for precision, recall, F1
+
+logging:
+  level: INFO
+
+# Levels are listed from mild to severe.
+robustness:
+  brightness:      # factor; below 1 darkens, above 1 brightens
+    levels: [0.8, 0.6, 0.4, 1.5]
+  contrast:        # factor around the mean
+    levels: [0.7, 0.4, 1.5]
+  gaussian_blur:   # sigma in pixels
+    levels: [1, 3, 5]
+  motion_blur:     # length in pixels
+    levels: [5, 11, 21]
+  noise:           # standard deviation as a fraction of 255
+    levels: [0.01, 0.03, 0.05]
+  compression:     # JPEG quality; lower is worse
+    levels: [50, 25, 10]
+  downscale:       # factor, then enlarged back
+    levels: [0.75, 0.5, 0.25]
+  occlusion:       # at most this fraction of each object's box (limit 0.6)
+    levels: [0.1, 0.3, 0.5]

@@ -1,0 +1,2 @@
+# Same as `pip install -e ".[dev,yolo]"`; the dependencies are listed in pyproject.toml
+-e .[dev,yolo]
